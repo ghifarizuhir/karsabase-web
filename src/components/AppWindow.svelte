@@ -463,7 +463,7 @@
 
   .lede {
     margin: 0 0 1.6cqw;
-    max-width: 62cqw;
+    max-width: 56cqw;
     font-size: 1.35cqw;
     font-weight: 400;
     line-height: 1.55;
@@ -486,7 +486,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.55cqw;
-    max-width: 64cqw;
+    max-width: 56cqw;
   }
 
   .bullets li {
@@ -530,7 +530,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.55cqw;
-    max-width: 64cqw;
+    max-width: 56cqw;
   }
 
   .checklist li {

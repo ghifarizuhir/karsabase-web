@@ -167,7 +167,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    padding: 56px 0 56px 56px;
+    padding: 56px 0 56px 28px;
     background: var(--bg-sidebar);
     overflow: hidden;
   }
@@ -224,8 +224,8 @@
 
   .glass-shell.window-shell {
     position: relative;
-    width: 111%;
-    max-width: 860px;
+    width: 118%;
+    max-width: 920px;
     box-shadow:
       0 1px 2px rgba(15, 20, 16, 0.06),
       0 18px 36px -12px rgba(15, 20, 16, 0.2),
