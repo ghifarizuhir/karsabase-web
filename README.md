@@ -40,6 +40,17 @@ To regenerate the clip and poster (requires Chrome/Chromium and ffmpeg with `lib
 npm run render:how-it-works        # optionally set CHROME_PATH / FFMPEG_PATH
 ```
 
+## Interactive preview (Preview section)
+
+The **Preview** section is a live, interactive recreation of the karsabase desktop app — no screenshots:
+
+- `src/components/InteractiveShowcase.svelte` — tabbed app window; tabs mount on first visit and keep their state.
+- `showcase/CollectionPreview.svelte` — All Objects collection: Table / Kanban (drag between columns) / List / Gallery, saved views, type chips + custom types, search, filter, sort, inline edits, rename and CSV export.
+- `showcase/NotesPreview.svelte` + `showcase/MermaidDemo.svelte` — document editor page with a real Mermaid block (`mermaid` + `dompurify`, lazy-loaded): Code / Split / Preview, live re-render, zoom, Expand modal and Copy.
+- `showcase/BoardPreview.svelte` — infinite board (`perfect-freehand` strokes): drag cards, pan, pen, eraser, add cards/groups, link cards, undo/redo, zoom/fit and minimap.
+- `showcase/SyncPreview.svelte` — linked-folder demo: edit a Markdown file on disk and the karsabase object updates live (frontmatter title/status/priority, two-way checklists, file switching, reset).
+- Demo data lives in `src/data/showcase.ts`; Markdown/frontmatter helpers in `src/lib/markdownLite.ts`.
+
 ## Notes
 
 - Update `githubUrl`, `releasesUrl`, `issuesUrl`, and doc links in `src/data/product.ts` if your GitHub organization or repository URL differs.
