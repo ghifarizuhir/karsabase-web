@@ -25,6 +25,21 @@ The landing page is deployed to GitHub Pages on every push to `master` via [`.gi
 - **Live URL:** https://ghifarizuhir.github.io/karsabase-web/
 - `vite.config.ts` uses a relative `base` (`./`) so the built assets resolve correctly under the `/karsabase-web/` subpath.
 
+## Motion demo (How it works)
+
+The looping clip in the **How it works** section is rendered frame-by-frame from the same `AppWindow.svelte` component used in the hero:
+
+- Source stage: `capture.html` → `src/capture/CaptureStage.svelte` (scripted cursor, clicks, doc switching, search palette, and view switching)
+- Renderer: `scripts/render-how-it-works.mjs` (Vite dev server + headless Chrome CDP frames, then ffmpeg)
+- Outputs: `public/videos/how-it-works-av1.mp4`, `public/videos/how-it-works-h264.mp4`, and `public/videos/how-it-works-poster.jpg` (21 s loop, 1280×720, 30 fps, silent)
+- Chapters synced with the step cards: `0–7 s` choose a folder, `7–14 s` organize and view, `14–21 s` optional AI help
+
+To regenerate the clip and poster (requires Chrome/Chromium and ffmpeg with `libx264` + `libaom-av1`):
+
+```bash
+npm run render:how-it-works        # optionally set CHROME_PATH / FFMPEG_PATH
+```
+
 ## Notes
 
 - Update `githubUrl`, `releasesUrl`, `issuesUrl`, and doc links in `src/data/product.ts` if your GitHub organization or repository URL differs.

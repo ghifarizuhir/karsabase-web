@@ -54,12 +54,23 @@
     { keys: ["@"], label: "Mention a page, person, or property" },
   ];
 
-  let activeId = $state<DocId>("welcome");
-  let folderOpen = $state(true);
-  let searchOpen = $state(false);
-  let query = $state("");
-  let activeView = $state<ViewId>("table");
-  let checked = $state<boolean[]>(checklist.map(() => false));
+  interface Props {
+    activeId?: DocId;
+    folderOpen?: boolean;
+    searchOpen?: boolean;
+    query?: string;
+    activeView?: ViewId;
+    checked?: boolean[];
+  }
+
+  let {
+    activeId = $bindable<DocId>("welcome"),
+    folderOpen = $bindable(true),
+    searchOpen = $bindable(false),
+    query = $bindable(""),
+    activeView = $bindable<ViewId>("table"),
+    checked = $bindable<boolean[]>(checklist.map(() => false)),
+  }: Props = $props();
   let searchInput = $state<HTMLInputElement | null>(null);
 
   let activeDoc = $derived(docs.find((doc) => doc.id === activeId)!);
@@ -106,6 +117,7 @@
         type="button"
         class={{ "tb-icon-btn": true, active: searchOpen }}
         onclick={toggleSearch}
+        data-search
         aria-label="Search docs in preview"
         aria-expanded={searchOpen}
         title="Search docs"
@@ -141,7 +153,7 @@
         <svg class="side-icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /></svg>
       </div>
 
-      <button type="button" class="folder-row" onclick={toggleFolder} aria-expanded={folderOpen}>
+      <button type="button" class="folder-row" onclick={toggleFolder} aria-expanded={folderOpen} data-folder>
         <svg class={{ "side-icon caret": true, collapsed: !folderOpen }} viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         <svg class="folder-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 7a2 2 0 0 1 2-2h4.2l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" fill="#f2b53d" />
@@ -158,6 +170,7 @@
                 type="button"
                 class={{ "doc-row": true, active: activeId === doc.id }}
                 onclick={() => selectDoc(doc.id)}
+                data-doc={doc.id}
                 aria-current={activeId === doc.id ? "page" : undefined}
               >
                 {#if doc.id === "welcome"}
@@ -277,6 +290,7 @@
                   aria-selected={activeView === view.id}
                   class={{ active: activeView === view.id }}
                   onclick={() => (activeView = view.id)}
+                  data-view={view.id}
                 >
                   {view.label}
                 </button>
@@ -395,6 +409,7 @@
               type="button"
               class={{ "palette-item": true, active: doc.id === activeId }}
               onclick={() => selectDoc(doc.id)}
+              data-palette-doc={doc.id}
             >
               <span class="palette-emoji" aria-hidden="true">{doc.emoji}</span>
               <span>{doc.label}</span>
