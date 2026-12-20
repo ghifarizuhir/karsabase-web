@@ -18,6 +18,13 @@ npm run build    # Static production build to dist/
 npm run preview  # Preview dist/ locally
 ```
 
+## Deployment
+
+The landing page is deployed to GitHub Pages on every push to `master` via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
+
+- **Live URL:** https://ghifarizuhir.github.io/karsabase-web/
+- `vite.config.ts` uses a relative `base` (`./`) so the built assets resolve correctly under the `/karsabase-web/` subpath.
+
 ## Notes
 
 - Update `githubUrl`, `releasesUrl`, `issuesUrl`, and doc links in `src/data/product.ts` if your GitHub organization or repository URL differs.
