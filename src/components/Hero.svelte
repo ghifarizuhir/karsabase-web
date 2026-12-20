@@ -1,4 +1,5 @@
 <script lang="ts">
+  import AppWindow from "./AppWindow.svelte";
   import { PRODUCT } from "../data/product";
 </script>
 
@@ -64,17 +65,9 @@
         </div>
       </div>
 
-      <figure class="shot-frame">
-        <img
-          class="shot-img"
-          src="./hero-app.png"
-          width="1600"
-          height="880"
-          alt="karsabase desktop app showing the Getting Started folder in the sidebar and the Welcome to karsabase document open in the editor"
-          loading="eager"
-          decoding="async"
-        />
-      </figure>
+      <div class="shot-frame">
+        <AppWindow />
+      </div>
     </div>
   </div>
 </section>
@@ -225,7 +218,7 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    padding-top: 138px;
+    padding-top: 150px;
   }
 
   .shot-frame {
@@ -249,12 +242,6 @@
       0 0 0 1px rgba(255, 255, 255, 0.05),
       0 24px 48px -12px rgba(0, 0, 0, 0.62),
       0 56px 110px -28px rgba(0, 0, 0, 0.72);
-  }
-
-  .shot-img {
-    display: block;
-    width: 100%;
-    height: auto;
   }
 
   /* Double-bezel translucent glass frame */
