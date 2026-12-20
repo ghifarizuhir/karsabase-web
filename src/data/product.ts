@@ -7,13 +7,13 @@ export const PRODUCT = {
   subtitle:
     "karsabase organizes your notes, tasks, and visual boards inside a local folder. Turn on AI agent access when you want help, pick which folder it can use, and turn it off anytime.",
   // Update these URLs once the public repository & release tag are live.
-  githubUrl: "https://github.com/karsalabs/karsabase",
-  releasesUrl: "https://github.com/karsalabs/karsabase/releases/tag/v0.1.0",
-  issuesUrl: "https://github.com/karsalabs/karsabase/issues",
-  changelogUrl: "https://github.com/karsalabs/karsabase/blob/main/CHANGELOG.md",
-  localApiDocUrl: "https://github.com/karsalabs/karsabase/blob/main/docs/LOCAL_API.md",
-  securityDocUrl: "https://github.com/karsalabs/karsabase/blob/main/SECURITY.md",
-  licenseUrl: "https://github.com/karsalabs/karsabase/blob/main/LICENSE",
+  githubUrl: "https://github.com/ghifarizuhir/karsabase",
+  releasesUrl: "https://github.com/ghifarizuhir/karsabase/releases/tag/v0.1.0",
+  issuesUrl: "https://github.com/ghifarizuhir/karsabase/issues",
+  changelogUrl: "https://github.com/ghifarizuhir/karsabase/blob/master/CHANGELOG.md",
+  localApiDocUrl: "https://github.com/ghifarizuhir/karsabase/blob/master/docs/LOCAL_API.md",
+  securityDocUrl: "https://github.com/ghifarizuhir/karsabase/blob/master/SECURITY.md",
+  licenseUrl: "https://github.com/ghifarizuhir/karsabase/blob/master/LICENSE",
   installer: {
     filename: "karsabase_0.1.0_x64-setup.exe",
     size: "4.71 MiB",

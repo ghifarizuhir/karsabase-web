@@ -1,6 +1,6 @@
 # karsabase-web
 
-Marketing landing page for **[karsabase](https://github.com/karsalabs/karsabase)** — built with **Vite**, **Svelte 5**, and **TypeScript**.
+Marketing landing page for **[karsabase](https://github.com/ghifarizuhir/karsabase)** — built with **Vite**, **Svelte 5**, and **TypeScript**.
 
 ## Source of Truth
 
