@@ -47,24 +47,6 @@
     </div>
 
     <div class="stage-cluster">
-      <div class="glass-shell folder-chip">
-        <div class="glass-card-inner">
-          <div class="gc-head">
-            <span class="gc-label">YOUR FOLDER</span>
-            <span class="gc-live"><span class="live-dot"></span> Auto-updating</span>
-          </div>
-          <div class="gc-input-row">
-            <span class="gc-path">Documents / Team Notes</span>
-            <span class="gc-btn">Synced</span>
-          </div>
-          <div class="gc-tags">
-            <span>Notes</span>
-            <span>Visual boards</span>
-            <span>Safe saves</span>
-          </div>
-        </div>
-      </div>
-
       <div class="glass-shell window-shell">
         <div class="window-inner">
           <AppWindow />
@@ -215,12 +197,11 @@
     mask-image: radial-gradient(ellipse at center, black 42%, transparent 94%);
   }
 
-  /* Real app screenshot, oversized slightly so its right margin bleeds off the stage */
+  /* Live app preview, oversized slightly so its right margin bleeds off the stage */
   .stage-cluster {
     position: relative;
     z-index: 1;
     width: 100%;
-    padding-top: 150px;
   }
 
   .window-inner {
@@ -264,99 +245,6 @@
       0 56px 110px -28px rgba(0, 0, 0, 0.72);
   }
 
-  .glass-card-inner {
-    background: var(--bg-canvas);
-    border: 1px solid var(--border-subtle);
-    border-radius: 11px;
-    padding: 18px;
-  }
-
-  .folder-chip {
-    position: absolute;
-    top: 0;
-    left: -10px;
-    z-index: 2;
-    width: 310px;
-  }
-
-  .gc-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-
-  .gc-label {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-  }
-
-  .gc-live {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 10.5px;
-    font-weight: 500;
-    color: var(--text-primary);
-  }
-
-  .live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--text-primary);
-    box-shadow: 0 0 0 3px var(--accent-lime-soft);
-  }
-
-  .gc-input-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    background: var(--bg-frame);
-    border: 1px solid var(--border-subtle);
-    margin-bottom: 10px;
-  }
-
-  .gc-path {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--text-primary);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .gc-btn {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 5px;
-    background: var(--text-primary);
-    color: var(--bg-frame);
-    flex-shrink: 0;
-  }
-
-  .gc-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .gc-tags span {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    padding: 2px 7px;
-    border-radius: 5px;
-    background: var(--bg-surface);
-    color: var(--text-secondary);
-  }
-
   @media (max-width: 1060px) {
     .hero {
       min-height: auto;
@@ -387,17 +275,6 @@
     .stage-cluster {
       width: 100%;
       max-width: 680px;
-      padding-top: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .folder-chip {
-      position: relative;
-      top: auto;
-      left: auto;
-      width: 100%;
-      max-width: 320px;
     }
     .glass-shell.window-shell {
       width: 100%;
