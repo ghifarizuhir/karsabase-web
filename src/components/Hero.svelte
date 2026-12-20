@@ -39,15 +39,14 @@
     </div>
   </div>
 
-  <div class="hero-stage" aria-label="karsabase workspace preview">
+  <div class="hero-stage" aria-label="karsabase app preview">
     <div class="stage-bg" aria-hidden="true">
       <div class="stage-orb"></div>
       <div class="stage-grid"></div>
     </div>
 
     <div class="stage-cluster">
-      <!-- Floating narrower overlapping trigger card -->
-      <div class="glass-shell card-top">
+      <div class="glass-shell folder-chip">
         <div class="glass-card-inner">
           <div class="gc-head">
             <span class="gc-label">YOUR FOLDER</span>
@@ -65,41 +64,17 @@
         </div>
       </div>
 
-      <!-- Anchored wider layered card underneath -->
-      <div class="glass-shell card-bottom">
-        <div class="glass-card-inner bottom-inner">
-          <div class="gc-head bottom-head">
-            <div>
-              <div class="gc-title">Inside your workspace</div>
-              <div class="gc-sub">Stored offline on your computer</div>
-            </div>
-            <span class="gc-pill-outline">AI access: Off</span>
-          </div>
-
-          <div class="gc-rows">
-            <div class="gc-row">
-              <span class="row-dot dot-solid"></span>
-              <span class="row-name">Q3 Project Plan</span>
-              <span class="row-tag tag-filled">Approved</span>
-            </div>
-            <div class="gc-row">
-              <span class="row-dot dot-hollow"></span>
-              <span class="row-name">Team Workflow Board</span>
-              <span class="row-tag tag-outline">Board</span>
-            </div>
-            <div class="gc-row">
-              <span class="row-dot dot-solid"></span>
-              <span class="row-name">Meeting Notes &amp; Tasks</span>
-              <span class="row-tag tag-filled">Synced</span>
-            </div>
-            <div class="gc-row">
-              <span class="row-dot dot-hollow"></span>
-              <span class="row-name">Product Launch Checklist</span>
-              <span class="row-tag tag-outline">List</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <figure class="shot-frame">
+        <img
+          class="shot-img"
+          src="./hero-app.png"
+          width="1600"
+          height="880"
+          alt="karsabase desktop app showing the Getting Started folder in the sidebar and the Welcome to karsabase document open in the editor"
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
     </div>
   </div>
 </section>
@@ -109,7 +84,7 @@
     min-height: calc(100vh - 64px);
     max-height: 920px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -215,8 +190,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    padding: 56px 56px 56px 64px;
+    padding: 56px 0 56px 56px;
     background: var(--bg-sidebar);
     overflow: hidden;
   }
@@ -246,13 +220,41 @@
     mask-image: radial-gradient(ellipse at center, black 42%, transparent 94%);
   }
 
-  /* Overlapping Z-layered cluster */
+  /* Real app screenshot, oversized slightly so its right margin bleeds off the stage */
   .stage-cluster {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 540px;
-    padding-top: 132px;
+    padding-top: 138px;
+  }
+
+  .shot-frame {
+    position: relative;
+    width: 111%;
+    max-width: 860px;
+    margin: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(15, 20, 16, 0.12);
+    box-shadow:
+      0 1px 2px rgba(15, 20, 16, 0.06),
+      0 18px 36px -12px rgba(15, 20, 16, 0.2),
+      0 48px 90px -26px rgba(15, 20, 16, 0.22);
+  }
+
+  :global([data-theme="dark"]) .shot-frame {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 24px 48px -12px rgba(0, 0, 0, 0.62),
+      0 56px 110px -28px rgba(0, 0, 0, 0.72);
+  }
+
+  .shot-img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   /* Double-bezel translucent glass frame */
@@ -278,23 +280,12 @@
     padding: 18px;
   }
 
-  .card-top {
+  .folder-chip {
     position: absolute;
     top: 0;
-    left: -24px;
+    left: -10px;
     z-index: 2;
-    width: 320px;
-  }
-
-  .card-bottom {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    margin-left: 28px;
-  }
-
-  .bottom-inner {
-    padding: 44px 20px 20px;
+    width: 310px;
   }
 
   .gc-head {
@@ -303,10 +294,6 @@
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 12px;
-  }
-
-  .bottom-head {
-    margin-bottom: 14px;
   }
 
   .gc-label {
@@ -379,97 +366,11 @@
     color: var(--text-secondary);
   }
 
-  .gc-title {
-    font-size: 14.5px;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    color: var(--text-primary);
-  }
-
-  .gc-sub {
-    font-size: 11.5px;
-    color: var(--text-muted);
-  }
-
-  .gc-pill-outline {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    padding: 3px 9px;
-    border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    color: var(--text-muted);
-    background: transparent;
-    flex-shrink: 0;
-  }
-
-  .gc-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .gc-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: var(--bg-frame);
-    border: 1px solid var(--border-subtle);
-    font-size: 12.5px;
-  }
-
-  .row-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .dot-solid {
-    background: var(--text-primary);
-  }
-
-  .dot-hollow {
-    background: transparent;
-    border: 1.5px solid var(--text-muted);
-  }
-
-  .row-name {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-weight: 500;
-  }
-
-  .row-tag {
-    font-size: 11px;
-    font-weight: 500;
-    padding: 2px 9px;
-    border-radius: 999px;
-    flex-shrink: 0;
-  }
-
-  .tag-filled {
-    background: var(--bg-surface);
-    color: var(--text-primary);
-    border: 1px solid transparent;
-  }
-
-  .tag-outline {
-    background: transparent;
-    color: var(--text-muted);
-    border: 1px solid var(--border-subtle);
-  }
-
   @media (max-width: 1060px) {
     .hero {
       min-height: auto;
       max-height: none;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .hero-copy-col {
       justify-content: flex-start;
@@ -477,25 +378,39 @@
       border-right: none;
       border-bottom: 1px solid var(--border-subtle);
     }
+    .hero-actions {
+      gap: 14px 18px;
+    }
+    .hero-cta {
+      height: auto;
+      min-height: 52px;
+      padding: 12px 20px;
+      font-size: 15.5px;
+      white-space: normal;
+      text-align: left;
+    }
     .hero-stage {
-      padding: 40px 24px 48px;
+      padding: 36px 24px 48px;
       justify-content: center;
     }
     .stage-cluster {
+      width: 100%;
+      max-width: 680px;
       padding-top: 0;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
-    .card-top {
-      position: static;
+    .folder-chip {
+      position: relative;
+      top: auto;
+      left: auto;
       width: 100%;
+      max-width: 320px;
     }
-    .card-bottom {
-      margin-left: 0;
-    }
-    .bottom-inner {
-      padding: 18px;
+    .shot-frame {
+      width: 100%;
+      max-width: 100%;
     }
   }
 </style>
