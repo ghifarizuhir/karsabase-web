@@ -65,8 +65,10 @@
         </div>
       </div>
 
-      <div class="shot-frame">
-        <AppWindow />
+      <div class="glass-shell window-shell">
+        <div class="window-inner">
+          <AppWindow />
+        </div>
       </div>
     </div>
   </div>
@@ -221,27 +223,11 @@
     padding-top: 150px;
   }
 
-  .shot-frame {
-    position: relative;
-    width: 111%;
-    max-width: 860px;
-    margin: 0;
-    border-radius: 14px;
+  .window-inner {
+    border-radius: 11px;
     overflow: hidden;
-    background: #ffffff;
-    border: 1px solid rgba(15, 20, 16, 0.12);
-    box-shadow:
-      0 1px 2px rgba(15, 20, 16, 0.06),
-      0 18px 36px -12px rgba(15, 20, 16, 0.2),
-      0 48px 90px -26px rgba(15, 20, 16, 0.22);
-  }
-
-  :global([data-theme="dark"]) .shot-frame {
-    border-color: rgba(255, 255, 255, 0.14);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.05),
-      0 24px 48px -12px rgba(0, 0, 0, 0.62),
-      0 56px 110px -28px rgba(0, 0, 0, 0.72);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-canvas);
   }
 
   /* Double-bezel translucent glass frame */
@@ -249,15 +235,33 @@
     padding: 6px;
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.45);
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.72);
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.09), 0 0 0 1px var(--border-subtle);
+  }
+
+  .glass-shell.window-shell {
+    position: relative;
+    width: 111%;
+    max-width: 860px;
+    box-shadow:
+      0 1px 2px rgba(15, 20, 16, 0.06),
+      0 18px 36px -12px rgba(15, 20, 16, 0.2),
+      0 48px 90px -26px rgba(15, 20, 16, 0.22);
   }
 
   :global([data-theme="dark"]) .glass-shell {
     background: rgba(255, 255, 255, 0.06);
     border-color: rgba(255, 255, 255, 0.12);
     box-shadow: 0 30px 64px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  :global([data-theme="dark"]) .glass-shell.window-shell {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 24px 48px -12px rgba(0, 0, 0, 0.62),
+      0 56px 110px -28px rgba(0, 0, 0, 0.72);
   }
 
   .glass-card-inner {
@@ -395,7 +399,7 @@
       width: 100%;
       max-width: 320px;
     }
-    .shot-frame {
+    .glass-shell.window-shell {
       width: 100%;
       max-width: 100%;
     }
