@@ -1,6 +1,6 @@
 export const PRODUCT = {
   name: "karsabase",
-  version: "v0.1.0",
+  version: "v0.1.1",
   license: "Apache-2.0",
   copyright: "Copyright 2026 Karsalabs",
   tagline: "Work with your AI agent on notes and boards kept safely on your computer.",
@@ -8,17 +8,18 @@ export const PRODUCT = {
     "karsabase organizes your notes, tasks, and visual boards inside a local folder. Turn on AI agent access when you want help, pick which folder it can use, and turn it off anytime.",
   // Update these URLs once the public repository & release tag are live.
   githubUrl: "https://github.com/ghifarizuhir/karsabase",
-  releasesUrl: "https://github.com/ghifarizuhir/karsabase/releases/tag/v0.1.0",
+  // `/releases/latest` redirects to the newest published release, so the Download button never goes stale.
+  releasesUrl: "https://github.com/ghifarizuhir/karsabase/releases/latest",
   issuesUrl: "https://github.com/ghifarizuhir/karsabase/issues",
   changelogUrl: "https://github.com/ghifarizuhir/karsabase/blob/master/CHANGELOG.md",
   localApiDocUrl: "https://github.com/ghifarizuhir/karsabase/blob/master/docs/LOCAL_API.md",
   securityDocUrl: "https://github.com/ghifarizuhir/karsabase/blob/master/SECURITY.md",
   licenseUrl: "https://github.com/ghifarizuhir/karsabase/blob/master/LICENSE",
   installer: {
-    filename: "karsabase_0.1.0_x64-setup.exe",
+    filename: "karsabase_0.1.1_x64-setup.exe",
     size: "4.71 MiB",
     platform: "Windows 10/11 (x64, NSIS)",
-    sha256: "988F4756F6E779ADF8BDABCEFC3F2D357D73FB1B0F2B7344E6D6495F014DAE13",
+    sha256: "CA66E9F9E898B4093F38624209FB06C6C2D4A8B3527DC3A581F090E6F3B0B0A9",
     cliBinary: "karsabase-cli.exe",
   },
   localApiEndpoint: "http://127.0.0.1:31019",

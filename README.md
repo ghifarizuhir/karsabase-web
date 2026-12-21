@@ -54,4 +54,4 @@ The **Preview** section is a live, interactive recreation of the karsabase deskt
 ## Notes
 
 - Update `githubUrl`, `releasesUrl`, `issuesUrl`, and doc links in `src/data/product.ts` if your GitHub organization or repository URL differs.
-- `v0.1.0` installer binaries are currently unsigned; the download section includes the `SHA-256` copy button and Windows SmartScreen note as specified in `docs/PRODUCT_BRIEF.md`.
+- `v0.1.1` installer binaries are currently unsigned; the download section includes the `SHA-256` copy button and Windows SmartScreen note as specified in `docs/PRODUCT_BRIEF.md`.
